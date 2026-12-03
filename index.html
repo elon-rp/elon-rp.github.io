@@ -67,9 +67,16 @@ nav{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.82);backdrop-filt
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:900;letter-spacing:.06em;font-size:20px;text-decoration:none}
 .logo span{color:var(--red)}
-nav ul{display:flex;gap:26px;list-style:none}
-nav ul a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-nav ul a:hover{color:var(--text)}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:9px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs a:hover{color:var(--text)}
+.tabs a.active{background:var(--red-d);color:#fff}
+.tab{display:none}
+.tab.active{display:block}
+#tab-beneficios.active{display:flex;flex-direction:column}
+#tab-beneficios #rangos{order:-1}
+.tab.active{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* hero */
 .hero{position:relative;padding:120px 0 96px;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -146,7 +153,10 @@ footer{padding:40px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:820px){
-  nav ul{display:none}
+  .navcta{display:none!important}
+  .logo{display:none}
+  nav .wrap{justify-content:center}
+  .tabs a{padding:9px 11px;font-size:12px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -161,18 +171,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#">ELON<span>-</span>RP</a>
-    <ul>
-      <li><a href="#servidor">Servidor</a></li>
-      <li><a href="#unirse">Cómo unirse</a></li>
-      <li><a href="#reglas">Reglas</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#rangos">VIP</a></li>
-      <li><a href="#donar">Donar</a></li>
-    </ul>
-    <a class="btn primary" href="https://discord.gg/j9aw7G6SuP" target="_blank" rel="noopener" style="padding:10px 16px">Discord</a>
+    <div class="tabs" role="tablist">
+      <a role="tab" href="#servidor" data-tab="servidor">Servidor</a>
+      <a role="tab" href="#preguntas" data-tab="preguntas">Preguntas</a>
+      <a role="tab" href="#beneficios" data-tab="beneficios">Beneficios pagos</a>
+    </div>
+    <a class="btn primary navcta" href="https://discord.gg/j9aw7G6SuP" target="_blank" rel="noopener" style="padding:10px 16px">Discord</a>
   </div>
 </nav>
 
+<main class="tab" id="tab-servidor" role="tabpanel">
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span>Garry's Mod · DarkRP · Español</div>
@@ -263,7 +271,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </section>
+</main>
 
+<main class="tab" id="tab-preguntas" role="tabpanel">
 <section id="faq">
   <div class="wrap">
     <span class="kicker">Preguntas frecuentes</span>
@@ -276,7 +286,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <details><summary>Me sancionaron injustamente</summary><p>Abrí un ticket en el Discord, en el canal crear-ticket, y pedí la revisión.</p></details>
   </div>
 </section>
+</main>
 
+<main class="tab" id="tab-beneficios" role="tabpanel">
 <section id="donar">
   <div class="wrap">
     <span class="kicker">Donaciones</span>
@@ -285,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="grid">
       <div class="card"><span class="num">01</span><h3>Escribime por privado</h3><p>Tocá el botón y mandame un mensaje directo en Discord diciendo que querés donar.</p></div>
       <div class="card"><span class="num">02</span><h3>Elegí el monto</h3><p>Lo que puedas. Coordinamos por privado un método que no exponga datos personales de nadie.</p></div>
-      <div class="card"><span class="num">03</span><h3>Gracias</h3><p>Tu nombre queda en el agradecimiento de la comunidad y, si querés, elegís uno de los VIP de abajo.</p></div>
+      <div class="card"><span class="num">03</span><h3>Gracias</h3><p>Tu nombre queda en el agradecimiento de la comunidad y, si querés, elegís uno de los VIP de arriba.</p></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://discord.com/users/1295598565363679264" target="_blank" rel="noopener">Donar · Escribime por Discord</a>
@@ -329,6 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     </div>
   </div>
 </section>
+</main>
 
 <section class="band">
   <div class="wrap">
@@ -350,6 +363,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </footer>
 
 <script>
+(function(){
+  var names=['servidor','preguntas','beneficios'];
+  var alias={faq:'preguntas',unirse:'servidor',reglas:'servidor',rangos:'beneficios',donar:'beneficios',vip:'beneficios'};
+  function show(h){
+    h=h||(location.hash||'#servidor').slice(1);
+    var t=names.indexOf(h)>-1?h:(alias[h]||'servidor');
+    names.forEach(function(n){
+      document.getElementById('tab-'+n).classList.toggle('active',n===t);
+      document.querySelector('.tabs a[data-tab="'+n+'"]').classList.toggle('active',n===t);
+    });
+    if(names.indexOf(h)>-1){window.scrollTo(0,0)}
+    else if(document.getElementById(h)){document.getElementById(h).scrollIntoView()}
+  }
+  document.querySelectorAll('.tabs a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var n=a.getAttribute('data-tab');
+      try{history.replaceState(null,'','#'+n)}catch(_){}
+      show(n);
+    });
+  });
+  window.addEventListener('hashchange',function(){show()});
+  show();
+})();
 function copyIP(b){
   navigator.clipboard.writeText('190.173.0.180:27015').then(()=>{b.textContent='¡Copiada!';setTimeout(()=>b.textContent='Copiar',1800)});
 }
