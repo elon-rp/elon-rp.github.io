@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://franlkpro63-cmd.github.io/elon-rp/sitemap.xml
