@@ -123,6 +123,12 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:900;letter-spacing
 .rules li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--red);border-radius:50%}
 .rules li b{color:var(--text)}
 
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.perks{list-style:none;display:grid;gap:10px}
+.perks li{padding-left:26px;position:relative;color:var(--muted);font-size:15px}
+.perks li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
+.perks li b{color:var(--text)}
+
 /* faq */
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;list-style:none}
@@ -144,7 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .grid,.rules{grid-template-columns:1fr}
+  .grid,.grid.two,.rules{grid-template-columns:1fr}
   .hero{padding:80px 0 64px}
   section{padding:72px 0}
 }
@@ -160,6 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li><a href="#unirse">Cómo unirse</a></li>
       <li><a href="#reglas">Reglas</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#rangos">VIP</a></li>
       <li><a href="#donar">Donar</a></li>
     </ul>
     <a class="btn primary" href="https://discord.gg/j9aw7G6SuP" target="_blank" rel="noopener" style="padding:10px 16px">Discord</a>
@@ -278,10 +285,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="grid">
       <div class="card"><span class="num">01</span><h3>Escribime por privado</h3><p>Tocá el botón y mandame un mensaje directo en Discord diciendo que querés donar.</p></div>
       <div class="card"><span class="num">02</span><h3>Elegí el monto</h3><p>Lo que puedas. Coordinamos por privado un método que no exponga datos personales de nadie.</p></div>
-      <div class="card"><span class="num">03</span><h3>Gracias</h3><p>Tu nombre queda en el agradecimiento de la comunidad. Las donaciones no dan ventajas dentro del rol.</p></div>
+      <div class="card"><span class="num">03</span><h3>Gracias</h3><p>Tu nombre queda en el agradecimiento de la comunidad y, si querés, elegís uno de los VIP de abajo.</p></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://discord.com/users/1295598565363679264" target="_blank" rel="noopener">Donar · Escribime por Discord</a>
+    </div>
+  </div>
+</section>
+
+<section id="rangos">
+  <div class="wrap">
+    <span class="kicker">VIP</span>
+    <h2>Elegí tu VIP</h2>
+    <p class="sub">Se coordinan por mensaje privado en Discord. Los rangos con permisos tienen que respetar las normativas: abusar de ellos implica perder el VIP sin devolución.</p>
+    <div class="grid two">
+      <div class="card vip" style="border-color:#2a3a5a">
+        <span class="num" style="color:#5b8def">VIP CHILL</span>
+        <h3 style="font-size:34px;margin:6px 0 4px">$1.000</h3>
+        <p style="margin-bottom:18px">Para arrancar con todo.</p>
+        <ul class="perks">
+          <li>Rango <b>Staff</b> en Discord y en el servidor</li>
+          <li>Trabajos de nivel alto desbloqueados <b>al instante</b></li>
+          <li>Subida de <b>niveles</b></li>
+          <li>Rol VIP Chill con color propio en Discord</li>
+        </ul>
+        <a class="btn" style="margin-top:22px;width:100%;justify-content:center" href="https://discord.com/users/1295598565363679264" target="_blank" rel="noopener">Quiero VIP Chill</a>
+      </div>
+      <div class="card vip" style="border-color:#b31217;box-shadow:0 0 0 1px #b31217,0 20px 60px -30px rgba(224,27,34,.6)">
+        <span class="num">VIP HARD · EL MÁS ELEGIDO</span>
+        <h3 style="font-size:34px;margin:6px 0 4px">$1.500</h3>
+        <p style="margin-bottom:18px">Todo lo de VIP Chill, y mucho más.</p>
+        <ul class="perks">
+          <li>Rango <b>Admin</b> en Discord y en el servidor</li>
+          <li><b>Todos</b> los trabajos desbloqueados al instante</li>
+          <li>Subida de niveles <b>extra</b></li>
+          <li>Acceso a canales y categorías <b>exclusivas</b></li>
+          <li>Rol VIP Hard con color propio en Discord</li>
+        </ul>
+        <a class="btn primary" style="margin-top:22px;width:100%;justify-content:center" href="https://discord.com/users/1295598565363679264" target="_blank" rel="noopener">Quiero VIP Hard</a>
+      </div>
     </div>
   </div>
 </section>
