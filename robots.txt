@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://franlkpro63-cmd.github.io/elon-rp/sitemap.xml
+Sitemap: https://elon-rp.github.io/sitemap.xml
