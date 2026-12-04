@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>ELON-RP · Cargando</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Arial Black","Segoe UI",Arial,sans-serif}
+.centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.torre{width:12vw;max-width:190px;min-width:90px}
+.fila{display:flex;align-items:center;width:100%;margin-top:1.5vw}
+.linea{flex:1;height:.35vw;min-height:3px;display:flex}
+.linea .b{flex:2;background:#fff}
+.linea .r{flex:1;background:#e00000}
+.izq{margin-right:6vw}
+.der{margin-left:6vw;flex-direction:row-reverse}
+.nombre{font-size:7.5vw;font-weight:900;letter-spacing:.02em;color:#fff;white-space:nowrap;line-height:1;transform:scaleX(1.12)}
+.nombre span{color:#e00000}
+.estado{position:absolute;left:0;right:0;bottom:7vh;text-align:center;color:#8a8a8a;font:600 15px "Segoe UI",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.barra{position:absolute;left:30%;right:30%;bottom:5vh;height:3px;background:#1c1c1c;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:#e00000;transition:width .4s}
+.web{position:absolute;top:3vh;right:3vw;color:#555;font:600 13px "Segoe UI",Arial,sans-serif;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="web">elon-rp.github.io</div>
+<div class="centro">
+  <svg class="torre" viewBox="0 0 190 184" aria-hidden="true">
+    <path fill="#fff" d="M0 0H46V22H72V0H118V22H144V0H190V40L172 60H18L0 40Z"/>
+    <path fill="#fff" d="M30 72H160L190 184H0Z"/>
+    <path fill="#000" d="M82 146V112A13 13 0 0 1 108 112V146Z"/>
+  </svg>
+  <div class="fila">
+    <div class="linea izq"><div class="b"></div><div class="r"></div></div>
+    <div class="nombre">ELON-<span>RP</span></div>
+    <div class="linea der"><div class="b"></div><div class="r"></div></div>
+  </div>
+</div>
+<div class="estado" id="estado">Cargando servidor…</div>
+<div class="barra"><i id="barra"></i></div>
+<script>
+// Funciones que llama Garry's Mod durante la carga
+var total = 0, faltan = 0;
+function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode){
+  document.getElementById('estado').textContent = 'Entrando a la ciudad · ' + (mapname || '');
+}
+function SetFilesTotal(t){ total = t; actualizar(); }
+function SetFilesNeeded(n){ faltan = n; actualizar(); }
+function DownloadingFile(f){ document.getElementById('estado').textContent = 'Descargando archivos…'; }
+function SetStatusChanged(s){ if(s) document.getElementById('estado').textContent = s; }
+function actualizar(){
+  if(total > 0){ document.getElementById('barra').style.width = Math.max(4, Math.round((total - faltan) / total * 100)) + '%'; }
+}
+</script>
+</body>
+</html>
